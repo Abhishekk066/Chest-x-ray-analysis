@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chest X-Ray Analysis</title>
+    <meta
+      name="description"
+      content="AI-powered chest X-ray pneumonia detection using deep learning convolutional neural networks. Research tool for radiological screening."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-mesh"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="app-shell">
+      <nav class="top-nav">
+        <div class="nav-left">
+          <div class="logo-mark">
+            <div class="logo-pulse"></div>
+            <i class="fa-solid fa-lungs"></i>
+          </div>
+          <div class="logo-text">
+            <h1>Chest X-Ray Analysis</h1>
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="status-chip online" id="statusChip">
+            <div class="chip-dot"></div>
+            <span>Online</span>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main-grid">
+        <section class="panel upload-panel">
+          <div class="panel-header">
+            <div class="panel-icon">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div>
+              <h2>Image Analysis</h2>
+              <p>Upload a frontal chest X-ray</p>
+            </div>
+          </div>
+
+          <div class="upload-zone" id="dropzone">
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              class="file-input-hidden"
+            />
+            <div class="upload-prompt" id="uploadPrompt">
+              <div class="upload-icon-ring">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h3>Drop X-Ray Image Here</h3>
+              <p>
+                or <span class="accent-link">browse files</span> from your
+                device
+              </p>
+              <div class="file-tags">
+                <span class="file-tag">PNG</span>
+                <span class="file-tag">JPG</span>
+                <span class="file-tag">JPEG</span>
+              </div>
+            </div>
+            <div class="preview-wrap hidden" id="previewWrap">
+              <img id="imagePreview" src="#" alt="X-ray Preview" />
+              <div class="preview-overlay">
+                <span class="preview-label" id="previewFilename"
+                  >image.jpg</span
+                >
+              </div>
+              <button class="remove-btn" id="removeBtn" title="Remove image">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-analyze" id="analyzeBtn" disabled>
+            <div class="btn-shine"></div>
+            <i class="fa-solid fa-bolt"></i>
+            <span>Run Analysis</span>
+          </button>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header">
+            <div class="panel-icon"><i class="fa-solid fa-brain"></i></div>
+            <div>
+              <h2>Output</h2>
+              <p>CNN inference results</p>
+            </div>
+          </div>
+
+          <div class="state-idle" id="stateIdle">
+            <div class="idle-visual">
+              <div class="neural-net-svg">
+                <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                  <line
+                    x1="30"
+                    y1="40"
+                    x2="80"
+                    y2="30"
+                    stroke="rgba(99,179,237,0.2)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="40"
+                    x2="80"
+                    y2="80"
+                    stroke="rgba(99,179,237,0.15)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="40"
+                    x2="80"
+                    y2="130"
+                    stroke="rgba(99,179,237,0.1)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="80"
+                    x2="80"
+                    y2="30"
+                    stroke="rgba(99,179,237,0.1)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="80"
+                    x2="80"
+                    y2="80"
+                    stroke="rgba(99,179,237,0.2)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="80"
+                    x2="80"
+                    y2="130"
+                    stroke="rgba(99,179,237,0.15)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="120"
+                    x2="80"
+                    y2="30"
+                    stroke="rgba(99,179,237,0.15)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="120"
+                    x2="80"
+                    y2="80"
+                    stroke="rgba(99,179,237,0.1)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="30"
+                    y1="120"
+                    x2="80"
+                    y2="130"
+                    stroke="rgba(99,179,237,0.2)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="30"
+                    x2="130"
+                    y2="55"
+                    stroke="rgba(99,179,237,0.2)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="30"
+                    x2="130"
+                    y2="105"
+                    stroke="rgba(99,179,237,0.1)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="80"
+                    x2="130"
+                    y2="55"
+                    stroke="rgba(99,179,237,0.15)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="80"
+                    x2="130"
+                    y2="105"
+                    stroke="rgba(99,179,237,0.2)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="130"
+                    x2="130"
+                    y2="55"
+                    stroke="rgba(99,179,237,0.1)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="80"
+                    y1="130"
+                    x2="130"
+                    y2="105"
+                    stroke="rgba(99,179,237,0.15)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="130"
+                    y1="55"
+                    x2="170"
+                    y2="80"
+                    stroke="rgba(99,179,237,0.25)"
+                    stroke-width="1"
+                  />
+                  <line
+                    x1="130"
+                    y1="105"
+                    x2="170"
+                    y2="80"
+                    stroke="rgba(99,179,237,0.25)"
+                    stroke-width="1"
+                  />
+                  <circle
+                    cx="30"
+                    cy="40"
+                    r="5"
+                    fill="rgba(99,179,237,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="30"
+                    cy="80"
+                    r="5"
+                    fill="rgba(99,179,237,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="30"
+                    cy="120"
+                    r="5"
+                    fill="rgba(99,179,237,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="80"
+                    cy="30"
+                    r="5"
+                    fill="rgba(147,130,255,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="80"
+                    cy="80"
+                    r="5"
+                    fill="rgba(147,130,255,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="80"
+                    cy="130"
+                    r="5"
+                    fill="rgba(147,130,255,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="130"
+                    cy="55"
+                    r="5"
+                    fill="rgba(99,179,237,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="130"
+                    cy="105"
+                    r="5"
+                    fill="rgba(99,179,237,0.3)"
+                    class="nn-node"
+                  />
+                  <circle
+                    cx="170"
+                    cy="80"
+                    r="6"
+                    fill="rgba(0,242,254,0.4)"
+                    class="nn-node nn-output"
+                  />
+                </svg>
+              </div>
+            </div>
+            <h3>Neural Network Ready</h3>
+            <p>
+              Upload a chest X-ray and click "Run AI Analysis" to begin deep
+              learning inference
+            </p>
+          </div>
+
+          <div class="state-loading hidden" id="stateLoading">
+            <div class="ai-loader">
+              <div class="loader-ring"></div>
+              <div class="loader-ring ring-2"></div>
+              <div class="loader-ring ring-3"></div>
+              <i class="fa-solid fa-brain loader-brain"></i>
+            </div>
+            <h3>Processing Image</h3>
+            <p class="loading-step" id="loadingStep">
+              Preprocessing & normalizing pixels...
+            </p>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="state-results hidden" id="stateResults">
+            <div class="verdict-card" id="verdictCard">
+              <div class="verdict-icon" id="verdictIcon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="verdict-text">
+                <div class="verdict-label" id="verdictLabel">NORMAL</div>
+                <div class="verdict-sub" id="verdictSub">
+                  No pneumonia patterns detected
+                </div>
+              </div>
+            </div>
+
+            <div class="metrics-row" id="metricsRow">
+              <div class="metric-block">
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" viewBox="0 0 120 120">
+                    <circle
+                      class="gauge-bg"
+                      cx="60"
+                      cy="60"
+                      r="50"
+                      stroke-width="8"
+                      fill="none"
+                    />
+                    <circle
+                      class="gauge-fill"
+                      id="gaugeFill"
+                      cx="60"
+                      cy="60"
+                      r="50"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-dasharray="314.159"
+                      stroke-dashoffset="314.159"
+                    />
+                  </svg>
+                  <div class="gauge-center">
+                    <span class="gauge-num" id="gaugeNum">0</span>
+                    <span class="gauge-pct">%</span>
+                  </div>
+                </div>
+                <span class="metric-label">Confidence</span>
+              </div>
+
+              <div class="metric-block detail-block">
+                <div class="detail-row">
+                  <span class="detail-key">Raw Probability</span>
+                  <span class="detail-val mono" id="rawProb">0.0000</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">Decision Threshold</span>
+                  <span class="detail-val mono" id="decisionThreshold"
+                    >0.5000</span
+                  >
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">Inference Class</span>
+                  <span class="detail-val" id="inferenceClass">—</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">Analysis Time</span>
+                  <span class="detail-val mono" id="analysisTime">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="prob-bar-section" id="probBarSection">
+              <div class="prob-labels">
+                <span class="prob-label-normal">NORMAL</span>
+                <span class="prob-label-pneumonia">PNEUMONIA</span>
+              </div>
+              <div class="prob-bar-track">
+                <div
+                  class="prob-bar-normal"
+                  id="probBarNormal"
+                  style="width: 50%"
+                ></div>
+              </div>
+              <div class="prob-values">
+                <span class="mono" id="probNormalPct">50.0%</span>
+                <span class="mono" id="probPneumoniaPct">50.0%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="samples-panel">
+        <div class="panel-header">
+          <div class="panel-icon"><i class="fa-solid fa-flask-vial"></i></div>
+          <div>
+            <h2>Test Gallery</h2>
+            <p>
+              Click any sample from the test dataset to run instant AI screening
+            </p>
+          </div>
+        </div>
+        <div class="samples-grid">
+          <div class="sample-group">
+            <div class="group-label normal-label">
+              <i class="fa-solid fa-circle-check"></i> Healthy Controls
+            </div>
+            <div class="sample-row" id="normalSamples">
+              <div class="sample-skel"></div>
+              <div class="sample-skel"></div>
+              <div class="sample-skel"></div>
+            </div>
+          </div>
+          <div class="sample-group">
+            <div class="group-label pneumonia-label">
+              <i class="fa-solid fa-virus"></i> Pneumonia Cases
+            </div>
+            <div class="sample-row" id="pneumoniaSamples">
+              <div class="sample-skel"></div>
+              <div class="sample-skel"></div>
+              <div class="sample-skel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Chest X-Ray Analysis · Built by Abhishek</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
